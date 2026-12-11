@@ -1,0 +1,53 @@
+# language: Kivy, file: study.kv
+<RoundedButton@Button>:
+    background_normal: ''
+    background_color: 0.05, 0.45, 0.5, 1
+    color: 1, 1, 1, 1
+    font_size: '16sp'
+
+<RootWidget>:
+    orientation: 'vertical'
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.95, 0.97, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        size_hint_y: 0.08
+        padding: dp(12)
+        Label:
+            text: 'مذاكرة صوتية'
+            color: 0.1, 0.1, 0.15, 1
+            bold: True
+            font_size: '20sp'
+
+    ScrollView:
+        id: scroll
+        BoxLayout:
+            id: messages_box
+            orientation: 'vertical'
+            size_hint_y: None
+            height: self.minimum_height
+            padding: dp(8)
+            spacing: dp(6)
+
+    Label:
+        id: status_label
+        text: root.status
+        size_hint_y: 0.06
+        color: 0.3, 0.3, 0.4, 1
+        font_size: '13sp'
+
+    BoxLayout:
+        size_hint_y: 0.16
+        padding: dp(12)
+        spacing: dp(10)
+        RoundedButton:
+            text: 'تكلم'
+            on_press: root.on_talk_press()
+        RoundedButton:
+            text: 'جلسة جديدة'
+            background_color: 0.3, 0.3, 0.35, 1
+            on_press: root.on_new_session()
