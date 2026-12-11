@@ -5,9 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
       - name: Install deps
         run: |
           sudo apt update
@@ -16,6 +13,9 @@ jobs:
           libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
       - name: Install Buildozer
         run: pip install buildozer cython==0.29.34
+      - name: Inject API Key
+        run: |
+          echo "GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}" > .env
       - name: Build
         run: buildozer android debug
       - uses: actions/upload-artifact@v4
